@@ -1,8 +1,4 @@
 name: Unit Tests
-
-on: [pull_request, push]
-
-
 jobs:
   prepare_matrix:
     runs-on: ubuntu-latest
@@ -12,8 +8,6 @@ jobs:
     - name: Select 3 most recent LTS versions of Node.js
       id: generate-matrix
       run: echo "versions=$(curl -s https://endoflife.date/api/nodejs.json | jq -c '[[.[] | select(.lts != false)][:3] | .[].cycle | tonumber]')" >> "$GITHUB_OUTPUT"
-
-
   test:
     needs:
     - prepare_matrix
@@ -32,3 +26,7 @@ jobs:
       name: Run linter
     - run: npm run test
       name: Run unit tests
+'on':
+  pull_request: null
+  push: null
+  workflow_dispatch: null

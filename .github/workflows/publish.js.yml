@@ -1,10 +1,4 @@
 name: Release
-
-on:
-  workflow_dispatch:
-  push:
-    branches: [ master ]
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -14,10 +8,13 @@ jobs:
       uses: actions/setup-node@v3
       with:
         node-version: lts/*
-    - run: |
-        npm install -g appium
+    - run: 'npm install -g appium
+
         npm install --no-package-lock
+
         npm run build
+
+        '
       name: Install dev dependencies
     - run: npm run lint
       name: Linter
@@ -28,3 +25,5 @@ jobs:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
       name: Release
+'on':
+  workflow_dispatch: null
